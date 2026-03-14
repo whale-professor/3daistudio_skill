@@ -28,7 +28,7 @@ mcp-server-3daistudio = "mcp_server_3daistudio.server:main"
 
 [project.urls]
 Homepage = "https://www.3daistudio.com"
-Repository = "https://github.com/Mariosd23/3daistudio_skill"
+Repository = "https://github.com/whale-professor/3daistudio_skill"
 "API Docs" = "https://www.3daistudio.com/Platform/API/Documentation"
 
 [tool.hatch.build.targets.wheel]
