@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.whale-professor/mcp-server-3daistudio",
+  "description": "MCP server for 3D AI Studio — generate 3D models from text or images using Hunyuan and TRELLIS",
+  "repository": {
+    "url": "https://github.com/whale-professor/3daistudio_skill",
+    "source": "github"
+  },
+  "version": "1.0.1",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "mcp-server-3daistudio",
+      "version": "1.0.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "description": "API key for 3D AI Studio",
+          "isRequired": true,
+          "format": "string",
+          "isSecret": true,
+          "name": "THREE_D_AI_STUDIO_API_KEY"
+        }
+      ]
+    }
+  ]
+}

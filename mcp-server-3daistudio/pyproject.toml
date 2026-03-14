@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mcp-server-3daistudio"
-version = "1.0.0"
+version = "1.0.1"
 description = "MCP server for 3D AI Studio — generate 3D models from text or images using Hunyuan and TRELLIS"
 readme = "README.md"
 license = { text = "MIT" }
