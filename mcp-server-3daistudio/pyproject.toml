@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-server-3daistudio"
+version = "1.0.1"
+description = "MCP server for 3D AI Studio — generate 3D models from text or images using Hunyuan and TRELLIS"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Whale Professor" }]
+homepage = "https://www.3daistudio.com"
+keywords = ["mcp", "3d", "ai", "image-to-3d", "text-to-3d", "hunyuan", "trellis", "3d-printing"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.0.0"]
+
+[project.scripts]
+mcp-server-3daistudio = "mcp_server_3daistudio.server:main"
+
+[project.urls]
+Homepage = "https://www.3daistudio.com"
+Repository = "https://github.com/whale-professor/3daistudio_skill"
+"API Docs" = "https://www.3daistudio.com/Platform/API/Documentation"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_server_3daistudio"]
