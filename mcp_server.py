@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """
-3D AI Studio — MCP Server for Claude
+3D AI Studio — MCP Server (standalone version)
 Exposes 3D generation as native Claude tools via Model Context Protocol.
+
+Note: For the installable package version, see mcp-server-3daistudio/
 
 Setup:
   pip install mcp

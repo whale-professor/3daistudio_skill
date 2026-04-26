@@ -17,22 +17,28 @@ import argparse
 import urllib.request
 import urllib.error
 
-API_KEY = os.environ.get("THREE_D_AI_STUDIO_API_KEY", "")
-if not API_KEY:
-    print("Error: THREE_D_AI_STUDIO_API_KEY environment variable not set.")
-    print("Get your API key from: https://www.3daistudio.com/Platform/API")
-    sys.exit(1)
-
 BASE_URL = "https://api.3daistudio.com"
-HEADERS = {
-    "Authorization": f"Bearer {API_KEY}",
-    "Content-Type": "application/json",
-}
+
+
+def _get_api_key():
+    key = os.environ.get("THREE_D_AI_STUDIO_API_KEY", "")
+    if not key:
+        print("Error: THREE_D_AI_STUDIO_API_KEY environment variable not set.")
+        print("Get your API key from: https://www.3daistudio.com/Platform/API")
+        sys.exit(1)
+    return key
+
+
+def _headers():
+    return {
+        "Authorization": f"Bearer {_get_api_key()}",
+        "Content-Type": "application/json",
+    }
 
 
 def api_get(path):
     url = BASE_URL + path
-    req = urllib.request.Request(url, headers=HEADERS)
+    req = urllib.request.Request(url, headers=_headers())
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read().decode())
 
@@ -40,13 +46,15 @@ def api_get(path):
 def api_post(path, payload):
     url = BASE_URL + path
     data = json.dumps(payload).encode()
-    req = urllib.request.Request(url, data=data, headers=HEADERS, method="POST")
+    req = urllib.request.Request(url, data=data, headers=_headers(), method="POST")
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read().decode())
 
 
 def image_to_base64(path):
-    import os
+    if not os.path.isfile(path):
+        print(f"Error: image file not found: {path}")
+        sys.exit(1)
     ext = os.path.splitext(path)[1].lower()
     mime = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "webp": "image/webp"}.get(ext.strip("."), "image/png")
     with open(path, "rb") as f:
@@ -137,7 +145,7 @@ def cmd_trellis(args):
     if args.image:
         print(f"  Encoding image: {args.image}")
         payload["image"] = image_to_base64(args.image)
-    elif args.image_url:
+    elif hasattr(args, 'image_url') and args.image_url:
         payload["image_url"] = args.image_url
     else:
         print("Error: provide --image or --image-url")
