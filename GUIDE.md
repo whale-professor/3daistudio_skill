@@ -225,19 +225,17 @@ The script **blocks until completion** when `--output` is specified — no separ
 
 ## Converting GLB to Other Formats
 
-The output `.glb` files are actually ZIP archives containing `.obj` + textures.
+The output `.glb` files are in GL Transmission Format (binary). You can convert them using trimesh or Blender.
 
 ```python
-# Extract OBJ from GLB (they're ZIP files)
-import zipfile
-with zipfile.ZipFile('model.glb', 'r') as z:
-    z.extractall('model_extracted/')
-
-# Convert OBJ to STL using trimesh (pip install trimesh)
+# Convert GLB to other formats using trimesh (pip install trimesh)
 import trimesh
-mesh = trimesh.load('model_extracted/model.obj')
-mesh.export('model.stl')
+mesh = trimesh.load('model.glb')
+mesh.export('model.stl')   # STL format
+mesh.export('model.obj')   # OBJ format
 ```
+
+You can also open `.glb` files directly in Blender (File → Import → glTF 2.0) and export to any format.
 
 ---
 
